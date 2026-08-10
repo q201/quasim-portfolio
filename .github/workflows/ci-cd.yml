@@ -29,3 +29,20 @@ jobs:
           npm start &
           sleep 3
           curl --fail http://localhost:4000/ || exit 1
+
+  deploy-render:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy Hook (Optional)
+        env:
+          RENDER_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_HOOK" ]; then
+            echo "Triggering Render deployment..."
+            curl -s -X POST "$RENDER_HOOK"
+          else
+            echo "RENDER_DEPLOY_HOOK_URL secret not set. Skipping deploy hook trigger (Render auto-deploy via GitHub Webhook will handle deployment if connected)."
+          fi
+
