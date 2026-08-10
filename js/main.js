@@ -1,20 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
-  // INTERACTIVE TERMINAL LOGIC
+  // INTERACTIVE TERMINAL LOGIC (UPDATED WITH REAL CV DATA)
   // -------------------------------------------------------------
   const termInput = document.getElementById('term-input');
   const termOutput = document.getElementById('term-output');
 
   const commands = {
-    help: `Available commands:\n  • <span style="color:#A5B4FC">whoami</span>    - Learn more about Quasim\n  • <span style="color:#A5B4FC">skills</span>    - Technical tech stack & tools\n  • <span style="color:#A5B4FC">projects</span>  - Key software & AI engineering projects\n  • <span style="color:#A5B4FC">contact</span>   - Contact details & location\n  • <span style="color:#A5B4FC">github</span>    - Open GitHub repository link\n  • <span style="color:#A5B4FC">clear</span>     - Clear terminal screen`,
+    help: `Available commands:\n  • <span style="color:#A5B4FC">whoami</span>      - Learn more about Quasim\n  • <span style="color:#A5B4FC">experience</span>  - Work experience & roles at Sofyrus Tech\n  • <span style="color:#A5B4FC">skills</span>      - Technical tech stack, databases & tools\n  • <span style="color:#A5B4FC">education</span>   - Academic degree at Aligarh Muslim University (AMU)\n  • <span style="color:#A5B4FC">projects</span>    - Featured systems (Zaydu, OMS, Web Scrapers)\n  • <span style="color:#A5B4FC">contact</span>     - Direct phone & email details\n  • <span style="color:#A5B4FC">github</span>      - Open GitHub repository link\n  • <span style="color:#A5B4FC">clear</span>       - Clear terminal screen`,
     
-    whoami: `Quasim — Full-Stack Software Engineer & AI Systems Architect based in Budaun, UP, India.\nSpecializing in Enterprise RAG AI Pipelines, Microservices, and Scalable Web/Mobile Products.`,
+    whoami: `Quasim — Full Stack Developer (Node.js, React, NestJS, .NET Core 8) based in Budaun, UP, India.\nResults-driven developer with 2+ years experience building scalable enterprise-grade applications. B.Tech CSE from Aligarh Muslim University (AMU).`,
+
+    experience: `💼 Full Stack Developer | Sofyrus Technologies (May 2024 - Present)\n  • Zaydu - Food Subscription Platform (V2 & V3) [Tech Lead]\n    Architected subscription workflows using ASP.NET Core 8 & Supabase Edge Functions + Stripe API.\n  • OMS (Outsource Management System) [Backend Developer]\n    Designed NestJS RESTful APIs, optimized PostgreSQL queries, Redis job queues & RBAC.\n  • Web Scraping Platform with Proxy & IP Rotation [Full Stack Developer]\n    High-volume data extraction pipelines using Crawler.js, Playwright, Puppeteer & NestJS.`,
     
-    skills: `⚡ Frontend:  React, Next.js, Vue.js, TypeScript, HTML5/CSS3\n⚡ Backend:   Node.js, Express, Python, FastAPI, REST & GraphQL APIs\n⚡ AI / RAG:  LangChain, LlamaIndex, Pinecone, Pgvector, Autonomous AI Agents\n⚡ DevOps:    AWS, GCP, Docker, Kubernetes, CI/CD, Nginx`,
+    skills: `⚡ Frontend: React.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, shadcn/ui\n⚡ Backend:  Node.js, Express.js, NestJS, ASP.NET Core 8, C#\n⚡ Database: PostgreSQL, Entity Framework Core, TypeORM, Prisma, MikroORM, Supabase\n⚡ Tools:    Docker, Docker Compose, Git, GitHub, Postman, PM2, Nginx, Linux VPS, Stripe API`,
+
+    education: `🎓 Bachelor of Technology (B.Tech) in Computer Science and Engineering\n   Aligarh Muslim University (AMU) | Graduated: 2019`,
     
-    projects: `1. SyncWave Digital — Enterprise AI & Software Agency Platform\n2. NexaAI Engine — Autonomous RAG Document Vector Search\n3. EduLearn LMS — Video Academy & Certification Platform\n4. ShopEngine Pro — E-Commerce & Payment Gateway Integration`,
+    projects: `1. Zaydu — Food Subscription Platform (V2 & V3)\n2. OMS — Outsource Management System (NestJS & PostgreSQL)\n3. Web Scraping Platform with Proxy and IP Rotation`,
     
-    contact: `📍 Location: Mohalla Lalabagh, Islam Nagar (Budaun), UP, India\n📞 Phone:    +91 8439526972\n✉️ Email:    quasim@zaydu.com\n🐙 GitHub:   https://github.com/q201`,
+    contact: `📍 Location: Budaun, Uttar Pradesh, India\n📞 Phone:    +91 8439526972\n✉️ Email:    202qasim202@gmail.com\n🐙 GitHub:   https://github.com/q201`,
     
     github: `Redirecting to GitHub: <a href="https://github.com/q201" target="_blank" style="color:#38BDF8">https://github.com/q201</a>`
   };
@@ -56,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // CONTACT FORM SUBMISSION (STATIC SITE READY)
+  // CONTACT FORM SUBMISSION
   // -------------------------------------------------------------
   const contactForm = document.getElementById('portfolio-contact-form');
   const formSuccess = document.getElementById('form-success');
@@ -67,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const name = document.getElementById('contact-name').value;
       const email = document.getElementById('contact-email').value;
-      const subject = document.getElementById('contact-subject').value || 'Portfolio Inquiry';
+      const subject = document.getElementById('contact-subject').value || 'Developer Opportunity';
       const message = document.getElementById('contact-message').value;
 
       // Prepare direct WhatsApp message
@@ -75,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const waUrl = `https://wa.me/918439526972?text=${waText}`;
 
       formSuccess.style.display = 'block';
-      formSuccess.innerHTML = `✅ Thank you, ${name}! Your inquiry has been processed.<br><a href="${waUrl}" target="_blank" style="color:#38BDF8;text-decoration:underline;margin-top:6px;display:inline-block">Click here to send directly on WhatsApp (+91 8439526972) →</a>`;
+      formSuccess.innerHTML = `✅ Thank you, ${name}! Your inquiry has been sent.<br><a href="${waUrl}" target="_blank" style="color:#38BDF8;text-decoration:underline;margin-top:6px;display:inline-block">Click here to send message directly on WhatsApp (+91 8439526972) →</a>`;
       
       contactForm.reset();
     });
