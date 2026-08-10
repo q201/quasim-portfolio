@@ -56,53 +56,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // CONTACT FORM SUBMISSION
+  // CONTACT FORM SUBMISSION (STATIC SITE READY)
   // -------------------------------------------------------------
   const contactForm = document.getElementById('portfolio-contact-form');
   const formSuccess = document.getElementById('form-success');
-  const formError = document.getElementById('form-error');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
+    contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       
-      const submitBtn = document.getElementById('btn-submit-contact');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending Message...';
-      }
-
       const name = document.getElementById('contact-name').value;
       const email = document.getElementById('contact-email').value;
-      const subject = document.getElementById('contact-subject').value;
+      const subject = document.getElementById('contact-subject').value || 'Portfolio Inquiry';
       const message = document.getElementById('contact-message').value;
 
-      try {
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, subject, message })
-        });
-        const data = await res.json();
+      // Prepare direct WhatsApp message
+      const waText = encodeURIComponent(`Hi Quasim,\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage: ${message}`);
+      const waUrl = `https://wa.me/918439526972?text=${waText}`;
 
-        if (data.success) {
-          formSuccess.style.display = 'block';
-          formSuccess.textContent = data.message;
-          formError.style.display = 'none';
-          contactForm.reset();
-        } else {
-          formError.style.display = 'block';
-          formError.textContent = data.message || 'Something went wrong.';
-        }
-      } catch (err) {
-        formError.style.display = 'block';
-        formError.textContent = 'Network error. Please try again.';
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message →';
-        }
-      }
+      formSuccess.style.display = 'block';
+      formSuccess.innerHTML = `✅ Thank you, ${name}! Your inquiry has been processed.<br><a href="${waUrl}" target="_blank" style="color:#38BDF8;text-decoration:underline;margin-top:6px;display:inline-block">Click here to send directly on WhatsApp (+91 8439526972) →</a>`;
+      
+      contactForm.reset();
     });
   }
 });

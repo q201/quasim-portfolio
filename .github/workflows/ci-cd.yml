@@ -1,4 +1,4 @@
-name: Portfolio CI/CD Pipeline
+name: Static Portfolio CI/CD Pipeline
 
 on:
   push:
@@ -7,42 +7,16 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-test:
+  validate-static-site:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Verify Portfolio Build & Startup
+      - name: Check Static Assets Integrity
         run: |
-          node --check server.js
-          npm start &
-          sleep 3
-          curl --fail http://localhost:4000/ || exit 1
-
-  deploy-render:
-    needs: build-and-test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger Render Deploy Hook (Optional)
-        env:
-          RENDER_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          if [ -n "$RENDER_HOOK" ]; then
-            echo "Triggering Render deployment..."
-            curl -s -X POST "$RENDER_HOOK"
-          else
-            echo "RENDER_DEPLOY_HOOK_URL secret not set. Skipping deploy hook trigger (Render auto-deploy via GitHub Webhook will handle deployment if connected)."
-          fi
-
+          test -f index.html || exit 1
+          test -f css/style.css || exit 1
+          test -f js/main.js || exit 1
+          echo "Static portfolio assets verified successfully."
