@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     projects: `1. Zaydu — Food Subscription Platform (V2 & V3)\n2. OMS — Outsource Management System (NestJS & PostgreSQL)\n3. Web Scraping Platform with Proxy and IP Rotation`,
     
-    contact: `📍 Location: Budaun, Uttar Pradesh, India\n📞 Phone:    +91 8439526972\n✉️ Email:    202qasim202@gmail.com\n🐙 GitHub:   https://github.com/q201`,
+    contact: `📍 Location: Aligarh, Uttar Pradesh, India\n📞 Phone:    +91 8439526972\n✉️ Email:    202qasim202@gmail.com\n🐙 GitHub:   https://github.com/q201`,
     
     github: `Redirecting to GitHub: <a href="https://github.com/q201" target="_blank" style="color:#38BDF8">https://github.com/q201</a>`
   };
