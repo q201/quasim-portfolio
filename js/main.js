@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const termInput = document.getElementById('term-input');
   const termOutput = document.getElementById('term-output');
   const experienceSummary = '2.5 years of professional experience';
-  const projectNames = Array.from(document.querySelectorAll('#projects .project-list h4'),
+  const projectNames = Array.from(document.querySelectorAll('#projects .project-list h3'),
     (heading) => heading.textContent);
 
   const commands = {
