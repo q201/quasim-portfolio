@@ -435,70 +435,88 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
 }
 
-/* Projects Grid */
-.projects-grid {
+/* Personal projects */
+#projects {
+  scroll-margin-top: 80px;
+}
+
+.project-group-title {
+  max-width: 960px;
+  margin: 0 auto 16px;
+  font-size: 1.375rem;
+}
+
+.project-list + .project-group-title {
+  margin-top: 48px;
+}
+
+.project-list {
+  max-width: 960px;
+  margin: 0 auto;
+  border-block-start: 1px solid var(--border);
+  list-style: none;
+}
+
+.project-list > li {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, max-content);
+  align-items: start;
+  gap: 24px;
+  padding: 20px 0;
+  border-block-end: 1px solid var(--border);
+  overflow-wrap: anywhere;
 }
 
-.project-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: var(--transition);
-  position: relative;
-  overflow: hidden;
+.project-list--compact > li {
+  padding-block: 12px;
 }
 
-.project-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent-primary);
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+.project-list h4 {
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
-.project-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-  background: rgba(6, 182, 212, 0.15);
-  color: var(--accent-cyan);
-}
-
-.project-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.project-desc {
+.project-list p {
   color: var(--text-muted);
-  font-size: 0.9375rem;
-  margin-bottom: 24px;
-  line-height: 1.7;
 }
 
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
+.project-stack {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-main);
+  font: 0.8125rem/1.6 var(--font-code);
 }
 
-.tech-tag {
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-  color: #A5B4FC;
-  background: rgba(99, 102, 241, 0.1);
-  padding: 4px 8px;
-  border-radius: 4px;
+.project-list a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--accent-cyan);
+  text-underline-offset: 0.2em;
+  scroll-margin-block: 80px 16px;
+}
+
+.project-list a:hover {
+  color: var(--text-main);
+}
+
+.project-list a:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .project-list > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Terminal CLI Section */
