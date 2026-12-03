@@ -4,19 +4,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
   const termInput = document.getElementById('term-input');
   const termOutput = document.getElementById('term-output');
+  const experienceSummary = '2.5 years of professional experience';
+  const projectNames = Array.from(document.querySelectorAll('#projects .project-list h4'),
+    (heading) => heading.textContent);
 
   const commands = {
-    help: `Available commands:\n  • <span style="color:#A5B4FC">whoami</span>      - Learn more about Quasim\n  • <span style="color:#A5B4FC">experience</span>  - Work experience & roles at Sofyrus Tech\n  • <span style="color:#A5B4FC">skills</span>      - Technical tech stack, databases & tools\n  • <span style="color:#A5B4FC">education</span>   - Academic degree at Aligarh Muslim University (AMU)\n  • <span style="color:#A5B4FC">projects</span>    - Featured systems (Zaydu, OMS, Web Scrapers)\n  • <span style="color:#A5B4FC">contact</span>     - Direct phone & email details\n  • <span style="color:#A5B4FC">github</span>      - Open GitHub repository link\n  • <span style="color:#A5B4FC">clear</span>       - Clear terminal screen`,
+    help: `Available commands:\n  • <span style="color:#A5B4FC">whoami</span>      - Learn more about Quasim\n  • <span style="color:#A5B4FC">experience</span>  - Work experience & roles at Sofyrus Tech\n  • <span style="color:#A5B4FC">skills</span>      - Technical tech stack, databases & tools\n  • <span style="color:#A5B4FC">education</span>   - Academic degree at Aligarh Muslim University (AMU)\n  • <span style="color:#A5B4FC">projects</span>    - Personal projects and products\n  • <span style="color:#A5B4FC">contact</span>     - Direct phone & email details\n  • <span style="color:#A5B4FC">github</span>      - Open GitHub repository link\n  • <span style="color:#A5B4FC">clear</span>       - Clear terminal screen`,
     
-    whoami: `Quasim — Full Stack Developer (Node.js, React, NestJS, .NET Core 8) based in Aligarh, UP, India.\nResults-driven developer with 2+ years experience building scalable enterprise-grade applications. B.Tech CSE from Aligarh Muslim University (AMU).`,
+    whoami: `Quasim — Full Stack Developer (Node.js, React, NestJS, .NET Core 8) based in Aligarh, UP, India.\n${experienceSummary}. B.Tech CSE from Aligarh Muslim University (AMU).`,
 
-    experience: `💼 Full Stack Developer | Sofyrus Technologies (May 2024 - Present)\n  • Zaydu - Food Subscription Platform (V2 & V3) [Tech Lead]\n    Architected subscription workflows using ASP.NET Core 8 & Supabase Edge Functions + Stripe API.\n  • OMS (Outsource Management System) [Backend Developer]\n    Designed NestJS RESTful APIs, optimized PostgreSQL queries, Redis job queues & RBAC.\n  • Web Scraping Platform with Proxy & IP Rotation [Full Stack Developer]\n    High-volume data extraction pipelines using Crawler.js, Playwright, Puppeteer & NestJS.`,
+    experience: `${experienceSummary}\n💼 Full Stack Developer | Sofyrus Technologies (May 2024 - Present)\n  • Zaydu - Food Subscription Platform (V2 & V3) [Tech Lead]\n    Architected subscription workflows using ASP.NET Core 8 & Supabase Edge Functions + Stripe API.\n  • OMS (Outsource Management System) [Backend Developer]\n    Designed NestJS RESTful APIs, optimized PostgreSQL queries, Redis job queues & RBAC.\n  • Web Scraping Platform with Proxy & IP Rotation [Full Stack Developer]\n    High-volume data extraction pipelines using Crawler.js, Playwright, Puppeteer & NestJS.`,
     
     skills: `⚡ Frontend: React.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, shadcn/ui\n⚡ Backend:  Node.js, Express.js, NestJS, ASP.NET Core 8, C#\n⚡ Database: PostgreSQL, Entity Framework Core, TypeORM, Prisma, MikroORM, Supabase\n⚡ Tools:    Docker, Docker Compose, Git, GitHub, Postman, PM2, Nginx, Linux VPS, Stripe API`,
 
     education: `🎓 Bachelor of Technology (B.Tech) in Computer Science and Engineering\n   Aligarh Muslim University (AMU) | Graduated: 2019`,
-    
-    projects: `1. Zaydu — Food Subscription Platform (V2 & V3)\n2. OMS — Outsource Management System (NestJS & PostgreSQL)\n3. Web Scraping Platform with Proxy and IP Rotation`,
     
     contact: `📍 Location: Aligarh, Uttar Pradesh, India\n📞 Phone:    +91 8439526972\n✉️ Email:    202qasim202@gmail.com\n🐙 GitHub:   https://github.com/q201`,
     
@@ -38,7 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const cmdLine = document.createElement('div');
         cmdLine.className = 'term-line';
-        cmdLine.innerHTML = `<span class="term-prompt">quasim@dev:~$</span> ${cmd}`;
+        const prompt = document.createElement('span');
+        prompt.className = 'term-prompt';
+        prompt.textContent = 'quasim@dev:~$';
+        cmdLine.append(prompt, ` ${cmd}`);
         termOutput.appendChild(cmdLine);
 
         const respLine = document.createElement('div');
@@ -46,10 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
         respLine.style.color = '#94A3B8';
         respLine.style.whiteSpace = 'pre-wrap';
 
-        if (commands[cmd]) {
+        if (cmd === 'projects') {
+          respLine.textContent = ['Personal projects and products', ...projectNames].join('\n');
+        } else if (Object.hasOwn(commands, cmd)) {
           respLine.innerHTML = commands[cmd];
         } else {
-          respLine.innerHTML = `Command not found: '${cmd}'. Type <span style="color:#A5B4FC">help</span> for available commands.`;
+          respLine.textContent = `Command not found: '${cmd}'. Type help for available commands.`;
         }
         termOutput.appendChild(respLine);
 
