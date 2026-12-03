@@ -440,19 +440,9 @@ h1, h2, h3, h4, h5, h6 {
   scroll-margin-top: 80px;
 }
 
-.project-group-title {
-  max-width: 960px;
-  margin: 0 auto 16px;
-  font-size: 1.375rem;
-}
-
-.project-list + .project-group-title {
-  margin-top: 48px;
-}
-
 .project-list {
   max-width: 960px;
-  margin: 0 auto;
+  margin: 24px auto 0;
   border-block-start: 1px solid var(--border);
   list-style: none;
 }
@@ -467,11 +457,7 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: anywhere;
 }
 
-.project-list--compact > li {
-  padding-block: 12px;
-}
-
-.project-list h4 {
+.project-list h3 {
   font-size: 1.125rem;
   line-height: 1.5;
 }
